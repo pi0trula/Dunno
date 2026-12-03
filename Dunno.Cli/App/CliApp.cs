@@ -2,7 +2,7 @@
 
 namespace Dunno.Cli.App;
 
-public class CliApp(ListCommand listCommand, AddCommand addCommand, TagCommand tagCommand)
+public class CliApp(ListCommand listCommand, AddCommand addCommand, TagCommand tagCommand, ServeCommand serveCommand)
 {
     public async Task<int> RunAsync(string[] args)
     {
@@ -12,6 +12,7 @@ public class CliApp(ListCommand listCommand, AddCommand addCommand, TagCommand t
                 "list" => await listCommand.ExecuteAsync(args),
                 "add" => await addCommand.ExecuteAsync(args),
                 "tag" => await tagCommand.ExecuteAsync(),
+                "serve" => await serveCommand.ExecuteAsync(args),
                 "help" or "-h" or "--help" => PrintHelp(),
                 _ => UnknownCommand(args[0])
             };
@@ -27,6 +28,8 @@ public class CliApp(ListCommand listCommand, AddCommand addCommand, TagCommand t
         Console.WriteLine("  list <executable>     Filter by executable (e.g. list docker)");
         Console.WriteLine("  list tag <name>       Filter by tag (e.g. list tag git)");
         Console.WriteLine("  tag                   Show all tags");
+        Console.WriteLine("  serve                 Start the web API (GET /api/commands?tag=<name>)");
+        Console.WriteLine("    [--urls \"...\"]      Optional: listen address (default http://localhost:5080)");
         Console.WriteLine("  add <executable>      Add a command");
         Console.WriteLine("    [--args \"...\"]      Optional: arguments to save");
         Console.WriteLine("    [--desc \"...\"]      Optional: description to save");

@@ -20,6 +20,8 @@ var listCommand = new ListCommand(commandService);
 var addCommand = new AddCommand(commandService);
 var tagCommand = new TagCommand(tagService);
 
-var app = new CliApp(listCommand, addCommand, tagCommand);
+var serveCommand = new ServeCommand(commandService);
+
+var app = new CliApp(listCommand, addCommand, tagCommand, serveCommand);
 
 return await app.RunAsync(args);
